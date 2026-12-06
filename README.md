@@ -251,61 +251,86 @@ Tests cover:
 - Client initialization
 - End-to-end integration
 
-
 ## 12. Project Structure
+
+The project is organized into separate directories to maintain modularity, readability, and ease of development. Each directory contains files responsible for a specific part of the federated learning system.
 
 ```text
 Adaptive-Client-Selection-for-Resource-Efficient-Federated-Learning/
-â”‚
-â”œâ”€â”€ config/
-â”‚   â””â”€â”€ config.yaml
-â”‚
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ README.md
-â”‚
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ methodology.md
-â”‚   â”œâ”€â”€ algorithms.md
-â”‚   â”œâ”€â”€ system_architecture.md
-â”‚   â”œâ”€â”€ test_report.md
-â”‚   â””â”€â”€ diagrams/
-â”‚       â”œâ”€â”€ architecture.mmd
-â”‚       â”œâ”€â”€ use_case.mmd
-â”‚       â”œâ”€â”€ class_diagram.mmd
-â”‚       â””â”€â”€ sequence_diagram.mmd
-â”‚
-â”œâ”€â”€ results/
-â”‚   â”œâ”€â”€ logs/
-â”‚   â”œâ”€â”€ metrics/
-â”‚   â””â”€â”€ plots/
-â”‚
-â”œâ”€â”€ scripts/
-â”‚   â”œâ”€â”€ prepare_data.py
-â”‚   â”œâ”€â”€ run_experiment.py
-â”‚   â”œâ”€â”€ check_model_learning.py
-â”‚   â”œâ”€â”€ run_all_experiments.py
-â”‚   â”œâ”€â”€ analyze_results.py
-â”‚   â””â”€â”€ plot_experiment_results.py
-â”‚
-â”œâ”€â”€ src/
-â”‚   â””â”€â”€ federated_learning/
-â”‚       â”œâ”€â”€ __init__.py
-â”‚       â”œâ”€â”€ data_loader.py
-â”‚       â”œâ”€â”€ data_partitioner.py
-â”‚       â”œâ”€â”€ model.py
-â”‚       â”œâ”€â”€ client.py
-â”‚       â”œâ”€â”€ client_profiler.py
-â”‚       â”œâ”€â”€ selection.py
-â”‚       â”œâ”€â”€ aggregation.py
-â”‚       â”œâ”€â”€ coordinator.py
-â”‚       â”œâ”€â”€ evaluation.py
-â”‚       â””â”€â”€ experiment.py
-â”‚
-â”œâ”€â”€ tests/
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ .gitignore
-â””â”€â”€ README.md
+│
+├── config/
+│   └── config.yaml
+│
+├── data/
+│   └── README.md
+│
+├── docs/
+│   ├── methodology.md
+│   ├── algorithms.md
+│   ├── system_architecture.md
+│   ├── test_report.md
+│   └── diagrams/
+│       ├── architecture.mmd
+│       ├── use_case.mmd
+│       ├── class_diagram.mmd
+│       └── sequence_diagram.mmd
+│
+├── results/
+│   ├── logs/
+│   ├── metrics/
+│   └── plots/
+│
+├── scripts/
+│   ├── prepare_data.py
+│   ├── run_experiment.py
+│   ├── check_model_learning.py
+│   ├── run_all_experiments.py
+│   ├── analyze_results.py
+│   └── plot_experiment_results.py
+│
+├── src/
+│   └── federated_learning/
+│       ├── __init__.py
+│       ├── data_loader.py
+│       ├── data_partitioner.py
+│       ├── model.py
+│       ├── client.py
+│       ├── client_profiler.py
+│       ├── selection.py
+│       ├── aggregation.py
+│       ├── coordinator.py
+│       ├── evaluation.py
+│       └── experiment.py
+│
+├── tests/
+│   ├── conftest.py
+│   ├── test_data_partition.py
+│   ├── test_selection.py
+│   ├── test_model.py
+│   ├── test_aggregation.py
+│   ├── test_client_training.py
+│   ├── test_evaluation.py
+│   ├── test_coordinator.py
+│   ├── test_client.py
+│   └── test_integration.py
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
+
+**Directory Description:**
+
+- **config/** – Contains configuration settings for the federated learning experiments.
+- **data/** – Contains information about the dataset used in the project.
+- **docs/** – Contains project documentation, algorithms, methodology, test reports, and system diagrams.
+- **results/** – Stores experiment logs, evaluation metrics, and generated graphs.
+- **scripts/** – Contains Python scripts for data preparation, experiment execution, result analysis, and visualization.
+- **src/federated_learning/** – Contains the core implementation of the federated learning system, including client management, client selection, model training, aggregation, and evaluation.
+- **tests/** – Contains unit and integration tests used to verify the implementation.
+- **requirements.txt** – Lists the Python libraries required to run the project.
+- **.gitignore** – Specifies files and directories that should not be tracked by Git.
+- **README.md** – Provides an overview of the project, installation instructions, execution steps, and results.
 
 ## 13. Limitations and Future Scope
 
