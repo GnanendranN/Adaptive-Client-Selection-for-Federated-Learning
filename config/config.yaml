@@ -1,0 +1,37 @@
+
+# Federated Learning experiment configuration
+
+project:
+  name: "Adaptive Client Selection for Resource-Efficient Federated Learning"
+  random_seed: 42
+
+dataset:
+  name: "sklearn_digits"
+  test_size: 0.20
+  num_classes: 10
+  input_features: 64
+
+federated:
+  num_clients: 10
+  clients_per_round: 5
+  partition_types:
+    - "iid"
+    - "non_iid"
+  shards_per_client: 2
+
+training:
+  batch_size: 32
+  local_epochs: 10
+  learning_rate: 0.01
+  communication_rounds: 10
+
+selection:
+  weights:
+    compute: 0.30
+    network: 0.30
+    data: 0.20
+    history: 0.20
+
+  eligibility:
+    min_compute_capacity: 0.20
+    min_bandwidth_mbps: 1.0

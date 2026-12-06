@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated experiment results
+results/logs/*
+
+results/metrics/*
+!results/metrics/five_seed_individual_results.csv
+!results/metrics/five_seed_summary.csv
+!results/metrics/five_seed_adaptive_improvement.csv
+
+results/plots/*
+!results/plots/five_seed_accuracy_comparison.png
+!results/plots/five_seed_loss_comparison.png
+!results/plots/five_seed_accuracy_by_seed.png
+
+# Keep these folders in Git
+!results/logs/.gitkeep
+!results/metrics/.gitkeep
+!results/plots/.gitkeep

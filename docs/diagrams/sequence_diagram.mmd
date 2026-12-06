@@ -1,0 +1,31 @@
+
+sequenceDiagram
+    actor Researcher
+    participant Exp as Experiment
+    participant Coord as Coordinator
+    participant Prof as Client Profiler
+    participant Sel as Client Selector
+    participant Client as Selected Clients
+    participant Agg as FedAvg Aggregator
+    participant Eval as Evaluator
+
+    Researcher->>Exp: Run experiment
+    Exp->>Coord: Initialize coordinator
+    Coord->>Prof: Generate simulated client profiles
+    Prof-->>Coord: Return client profiles
+
+    loop Each communication round
+        Coord->>Sel: Request client selection
+        Sel-->>Coord: Return selected clients
+        Coord->>Client: Send global model
+        Client->>Client: Perform local training
+        Client-->>Coord: Return local model updates
+        Coord->>Agg: Aggregate model updates
+        Agg-->>Coord: Return updated global model
+        Coord->>Eval: Evaluate global model
+        Eval-->>Coord: Return accuracy and loss
+    end
+
+    Coord-->>Exp: Return experiment history
+    Exp->>Exp: Save CSV logs and plots
+    Exp-->>Researcher: Display experiment results

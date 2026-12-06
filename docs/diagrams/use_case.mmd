@@ -1,0 +1,31 @@
+
+flowchart LR
+    Researcher((Researcher))
+
+    subgraph FL_System[Adaptive Federated Learning System]
+        A[Load Digits Dataset]
+        B[Choose Data Partition]
+        C[Configure Experiment]
+        D[Run Federated Learning]
+        E[Select Clients]
+        F[Train Selected Clients]
+        G[Aggregate Model Updates]
+        H[Evaluate Global Model]
+        I[Save Metrics and Plots]
+    end
+
+    Researcher --> A
+    Researcher --> B
+    Researcher --> C
+    Researcher --> D
+    Researcher --> I
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> E
+    H --> I

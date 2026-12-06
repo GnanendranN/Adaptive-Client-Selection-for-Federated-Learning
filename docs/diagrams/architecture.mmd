@@ -1,0 +1,26 @@
+flowchart TD
+    A[Digits Dataset] --> B[Data Loader and Preprocessing]
+    B --> C[Train and Test Split]
+    C --> D[IID / Non-IID Data Partitioner]
+    D --> E[10 Simulated Clients]
+
+    E --> F[Client Profiler]
+    F --> G[Eligibility Filtering]
+    G --> H{Selection Strategy}
+
+    H --> I[Adaptive Weighted Ranking]
+    H --> J[Random Selection]
+    I --> K[Selected Clients]
+    J --> K
+
+    L[Global MLP Model] --> M[Federated Coordinator]
+    K --> M
+    M --> N[Distribute Global Model]
+    N --> O[Local Client Training]
+    O --> P[Local Model Updates]
+    P --> Q[Federated Averaging]
+    Q --> R[Updated Global Model]
+    R --> S[Global Model Evaluation]
+    S --> T[Accuracy and Loss Metrics]
+    T --> U[CSV Logs and Result Plots]
+    R --> M

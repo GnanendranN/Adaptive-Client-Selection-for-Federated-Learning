@@ -1,0 +1,53 @@
+
+classDiagram
+    class FederatedClient {
+        +client_id
+        +x_data
+        +y_data
+        +train(global_model, local_epochs, learning_rate, batch_size)
+        +get_dataloader(batch_size)
+        +get_sample_count()
+    }
+
+    class FederatedCoordinator {
+        +clients
+        +global_model
+        +test_data
+        +run()
+    }
+
+    class DigitClassifier {
+        +forward(x)
+    }
+
+    class ClientProfiler {
+        +profile_clients(clients, random_seed)
+    }
+
+    class Selection {
+        +calculate_selection_scores()
+        +select_top_clients()
+    }
+
+    class Aggregation {
+        +fedavg_aggregate()
+    }
+
+    class Evaluation {
+        +evaluate_model(model, x_test, y_test)
+    }
+
+    class Experiment {
+        +load_config()
+        +create_clients()
+        +run_experiment()
+        +save_experiment_results()
+    }
+
+    FederatedCoordinator o-- FederatedClient : manages
+    FederatedCoordinator --> DigitClassifier : uses global model
+    FederatedCoordinator --> ClientProfiler : profiles
+    FederatedCoordinator --> Selection : selects clients
+    FederatedCoordinator --> Aggregation : aggregates updates
+    FederatedCoordinator --> Evaluation : evaluates model
+    Experiment --> FederatedCoordinator : runs experiment
