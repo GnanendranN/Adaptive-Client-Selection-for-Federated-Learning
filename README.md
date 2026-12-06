@@ -362,7 +362,7 @@ The implementation passed 49 reported unit and integration tests. Experimental r
 
 ---
 
-**Project:** Adaptive Client Selection for Resource-Efficient Federated Learning
-**Language:** Python
-**Framework:** PyTorch
+**Project:** Adaptive Client Selection for Resource-Efficient Federated Learning  
+**Language:** Python  
+**Framework:** PyTorch  
 **Testing:** Pytest
